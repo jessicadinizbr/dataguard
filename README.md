@@ -3,6 +3,12 @@
 
 Data Quality & Automation Platform
 
+## Application Preview
+
+![DataGuard Dashboard](docs/dashboard.png)
+
+
+
 ## Overview
 
 DataGuard is a full-stack web application designed to

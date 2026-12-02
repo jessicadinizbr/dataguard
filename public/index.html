@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataGuard | Data Quality Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>DataGuard<span>.</span></h1>
+            <p>Data Quality & Automation Platform</p>
+        </div>
+        <span id="status" class="status">Connecting...</span>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <p class="eyebrow">DATA INTELLIGENCE</p>
+            <h2>Overview</h2>
+            <p>Monitor, validate and improve your data quality.</p>
+        </section>
+
+        <section class="metrics">
+            <article class="card">
+                <p>Total analyses</p>
+                <h2 id="totalAnalyses">0</h2>
+            </article>
+
+            <article class="card">
+                <p>Processed records</p>
+                <h2 id="processedRecords">0</h2>
+            </article>
+
+            <article class="card">
+                <p>Invalid records</p>
+                <h2 id="invalidRecords" class="danger">0</h2>
+            </article>
+
+            <article class="card">
+                <p>Average quality</p>
+                <h2 id="averageQuality" class="accent">0%</h2>
+            </article>
+        </section>
+
+        <section class="dashboard">
+            <article class="card">
+                <h3>Data quality distribution</h3>
+
+                <div class="chart-container">
+                    <div id="chart" class="donut">
+                        <div class="donut-center">
+                            <strong id="chartValue">0%</strong>
+                            <small>Valid records</small>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <p>🟢 Valid: <strong id="validCount">0</strong></p>
+                        <p>🔴 Invalid: <strong id="invalidCount">0</strong></p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>External integration</h3>
+                <p>Import and validate records from a REST API.</p>
+
+                <div class="integration">
+                    <strong>JSONPlaceholder</strong>
+                    <small>External test data provider</small>
+                </div>
+
+                <button id="importButton">
+                    Import external data
+                </button>
+            </article>
+        </section>
+
+        <section class="card">
+            <h3>Manual data analysis</h3>
+            <p>Enter an array of records in JSON format.</p>
+
+            <textarea id="inputData" spellcheck="false"
+                aria-label="Records in JSON format"></textarea>
+
+            <div class="actions">
+                <button id="sampleButton" class="secondary">
+                    Load sample data
+                </button>
+
+                <button id="analyzeButton">
+                    Run analysis
+                </button>
+            </div>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section class="card">
+            <h3>Analysis results</h3>
+            <p id="resultSummary">No analysis selected.</p>
+            <ul id="errorList"></ul>
+        </section>
+
+        <section class="card">
+            <h3>Analysis history</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Source</th>
+                            <th>Records</th>
+                            <th>Invalid</th>
+                            <th>Quality</th>
+                            <th>Date (UTC)</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        DataGuard v1.0 | JavaScript · Node.js · REST API · SQLite
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
